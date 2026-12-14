@@ -1,0 +1,69 @@
+#services{padding-top:clamp(44px,5vw,84px)}
+#services h2:first-of-type {font-size:clamp(30px,3vw,48px);letter-spacing:.035em}
+#services .tour-guide{margin:16px 0 32px;text-wrap:pretty}
+.tour{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(390px,1fr);align-items:center;background:#fff;border-radius:22px;border:1px solid #dce7f1;overflow:hidden;box-shadow:0 16px 50px #26467309}
+.office-scene{position:relative;background:#dcf1ff url(office.webp) center/100% 100%;isolation:isolate;align-self:stretch;min-height:490px;overflow:hidden}
+.office-scene canvas:not([hidden]){display:block;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.spot{position:absolute;top:var(--y);left:var(--x);translate:-50% -100%;white-space:nowrap;font-weight:700;font-size:clamp(14px,1vw,17px);line-height:1.4;border-radius:32px;padding:10px 16px;background:white;color:#0e3967;box-shadow:0 3px 16px #08255347;transition:background .2s,color .2s}
+.spot::after,.spot::before{content:"";position:absolute;left:50%;top:100%;translate:-50% 0}
+.spot::after{width:10px;height:10px;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 5px #0b76f537,0 2px 10px #10386177;border-radius:50%;margin-top:15px}
+.spot::before{width:2px;height:18px;background:white}
+.spot[aria-pressed=true]{background:#065fe0;color:white}
+.spot[aria-pressed=true]::after{box-shadow:0 0 0 5px #0b76f551,0 0 0 10px #0b76f532}
+.spot:hover{background:#063980;color:white}
+.spot:nth-of-type(1){--x:28%;--y:19%}
+.spot:nth-of-type(2){--x:74%;--y:30%}
+.spot:nth-of-type(3){--x:22%;--y:51%}
+.spot:nth-of-type(4){--x:65%;--y:64%}
+.office-motion{position:absolute;bottom:14px;right:14px;border-radius:50%;width:40px;height:40px;background:#102f51db;border:1px solid white;color:white}
+.office-motion svg{display:block;margin:auto}
+.office-motion:hover{background:#0b55b9}
+.office-motion:not(.paused) .play,.office-motion.paused .pause{display:none}
+.ideas{padding:clamp(28px,2.7vw,48px);line-height:1.8}
+.work-name{color:#005ad9;font-size:14px;font-weight:700;letter-spacing:.07em;display:flex;align-items:center;gap:10px}
+.work-name::before{content:"";width:22px;height:2px;background:#0087ee}
+.ideas h3{font-size:clamp(20px,1.6vw,26px);line-height:1.5;letter-spacing:.02em;margin:13px 0 22px}
+.ideas dl{display:grid;grid-template-columns:auto 1fr;gap:15px 12px;margin:0;font-size:clamp(14px,1.02vw,16px)}
+.ideas dt{align-self:start;padding:3px 9px;line-height:1.5;border-radius:6px;font-weight:bold;font-size:14px;background:#e2efff;color:#065ac6}
+.ideas dt:nth-of-type(2){background:#dcf8f5;color:#006957}
+.ideas dd{margin:0;color:#3e5167;font-weight:400}
+.sample{background:#f3f8fe;border-radius:12px;margin-top:24px;padding:15px 18px;font-size:13px;color:#4c637a}
+.sample strong,.sample b{display:block}
+.sample strong{color:#175da5;font-size:12px;margin-bottom:5px}
+.sample b{color:var(--ink);margin-top:4px;line-height:1.65}
+@media(max-width:1120px){
+  .tour{grid-template-columns:minmax(0,1.5fr) minmax(370px,1fr)}
+  .ideas{padding:26px}
+}
+@media(max-width:960px){
+  .tour{grid-template-columns:1fr}
+  .office-scene{min-height:0;aspect-ratio:1.42}
+  .ideas{padding:28px}
+}
+@media(min-width:961px) and (max-height:810px){
+  #services{padding-top:32px}
+  #services h2:first-of-type{font-size:32px;margin-top:8px}
+  #services .tour-guide{margin:10px 0 22px}
+  .office-scene{min-height:450px}
+  .ideas{padding:24px 28px}
+}
+@media(max-width:640px){
+  #services h2:first-of-type{font-size:clamp(20px,6.05vw,30px)}
+  #services .tour-guide{font-size:14px;line-height:1.8;margin:12px 0 20px}
+  .tour{border-radius:16px}
+  .office-scene{aspect-ratio:1.18}
+  .spot{padding:8px 10px;font-size:clamp(11px,3.15vw,14px)}
+  .spot::before{height:12px}
+  .spot::after{width:7px;height:7px;margin-top:10px}
+  .office-motion{width:34px;height:34px;right:8px;bottom:8px}
+  .ideas{padding:20px}
+  .ideas h3{font-size:clamp(17px,4.7vw,21px);margin:8px 0 16px}
+  .ideas dl{gap:12px 9px}
+  .ideas dt{font-size:12px;padding:3px 7px}
+  .sample{padding:12px;margin-top:15px}
+  .work-name{font-size:12px}
+}
+@media(scripting:none) {
+  .spot{display:none}
+  .ideas article+article{margin-top:32px}
+}

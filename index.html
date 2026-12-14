@@ -26,8 +26,9 @@
   <meta name="twitter:image" content="https://akitoh.github.io/assets/dx/share.jpg">
   <link rel="preload" as="image" href="assets/dx/dawn.webp">
   <link rel="stylesheet" href="assets/dx/site.css">
-  <script defer src="assets/dx/town.js"></script>
-  <script defer src="assets/dx/site.js"></script>
+  <link rel="stylesheet" href="assets/dx/office.css">
+  <script defer src="assets/dx/office.js"></script>
+  <script defer src="assets/dx/site.js?v=office-1"></script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -155,7 +156,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header id="header">
   <a class="brand" href="#top" aria-label="廣岡明登 トップへ"><svg aria-hidden="true"><use href="#mark"/></svg>Akito Hirooka</a>
   <nav id="menu" aria-label="メインメニュー">
-    <a href="#services">DX体験</a>
+    <a href="#services">DX・AX事例</a>
     <a href="#support">支援内容</a>
     <a href="#works">実績</a>
     <a href="#profile">プロフィール</a>
@@ -173,8 +174,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="intro wrap">
       <p class="eyebrow">Digital Transformation</p>
       <h1 id="headline">地域の未来を、<br><span>DX</span>でひらく。</h1>
-      <p class="lead">自治体と中小企業のDXを、<br class="mobile">構想から現場への定着まで。<br>生成AIの活用と業務改善に伴走します。</p>
-      <a class="button" href="#services">街でDXを体験する<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p class="lead">自治体と中小企業のDXを、<br class="mobile">構想から現場への定着まで。<br>事務・広報の業務改善とAI活用に伴走します。</p>
+      <a class="button" href="#services">オフィスのDX・AXを見る<svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <div class="controls">
       <a class="scroll" href="#results" lang="en">Scroll</a>
@@ -206,44 +207,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <section id="services" class="section">
     <div class="wrap">
-      <p class="eyebrow">Interactive Demo</p>
-      <h2>街で体験するDX</h2>
-      <div class="audience" role="group" aria-label="対象別に支援例を切り替え">
-        <button type="button" aria-pressed="true" aria-controls="public">自治体の方</button>
-        <button type="button" aria-pressed="false" aria-controls="business">中小企業の方</button>
-      </div>
-      <div class="experience">
-        <div class="town" role="group" aria-label="建物を選んで体験を切り替え">
+      <p class="eyebrow">Office Tour</p>
+      <h2>オフィスで見つけるDX・AX</h2>
+      <p class="tour-guide">気になる仕事を選ぶと、業務の流れを整える方法（DX）と、AIの活用例（AX）が分かります。</p>
+      <div class="tour">
+        <div class="office-scene" role="group" aria-label="オフィスの仕事を選ぶ">
           <canvas aria-hidden="true"></canvas>
-          <button class="pin" type="button" data-place="public" aria-pressed="true"><svg aria-hidden="true"><use href="#office"/></svg>市役所</button>
-          <button class="pin" type="button" data-place="business" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21V4h4l1 9 7-5v5l8-5v13Z M6 17h1m5 0h1m5 0h1"/></svg>工場</button>
-          <span class="map-hint">建物を選んで体験を切り替え</span>
+          <button class="spot" type="button" aria-controls="meeting" aria-pressed="true">会議・議事録</button>
+          <button class="spot" type="button" aria-controls="promotion" aria-pressed="false">広報・集客</button>
+          <button class="spot" type="button" aria-controls="inbox" aria-pressed="false">問い合わせ対応</button>
+          <button class="spot" type="button" aria-controls="report" aria-pressed="false">集計・報告</button>
+          <button type="button" class="office-motion" hidden aria-label="オフィスの動きを一時停止">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 7v10m6-10v10"/><path class="play" d="M8 6l9 6-9 6z"/></svg>
+          </button>
         </div>
-        <div class="exercise" hidden>
-          <div class="exercise-top"><span id="place"></span><span id="step"></span></div>
-          <h3 id="task" tabindex="-1"></h3>
-          <div id="material"></div>
-          <div id="actions"></div>
-          <div id="feedback" role="status"></div>
+        <div class="ideas" aria-live="polite" aria-atomic="true">
+          <article id="meeting">
+            <span class="work-name">会議・議事録</span>
+            <h3>会議が終わっても、<br>誰が何をするか曖昧。</h3>
+            <dl>
+              <dt>DX</dt><dd>決定事項・担当・期限をチームの共有リストに集め、期限前に自動で通知します。</dd>
+              <dt>AX</dt><dd>AIが文字起こしから対応事項を抜き出します。出席者が内容を確認してから登録します。</dd>
+            </dl>
+            <div class="sample"><strong>会議メモからタスクへ</strong>「田中さん、金曜までに告知案をお願い」<b>告知案の作成　／　田中　／　金曜まで</b></div>
+          </article>
+          <article id="promotion">
+            <span class="work-name">広報・集客</span>
+            <h3>告知は届いているのに、<br>申し込みが増えない。</h3>
+            <dl>
+              <dt>DX</dt><dd>メール・SNS・広報紙で案内リンクを分け、閲覧数と申込率を媒体ごとに比べます。</dd>
+              <dt>AX</dt><dd>AIがアンケートから参加を迷う理由を整理し、告知文を提案。担当者が内容を確かめて配信します。</dd>
+            </dl>
+            <div class="sample"><strong>告知文の改善例</strong>「初心者でも参加できる？」という声から<b>初めての生成AI講座。事前の準備は不要です。</b></div>
+          </article>
+          <article id="inbox">
+            <span class="work-name">問い合わせ対応</span>
+            <h3>同じ質問への回答を、<br>毎回メールから探している。</h3>
+            <dl>
+              <dt>DX</dt><dd>よくある質問と最新の案内資料を一か所にまとめ、誰でも同じ手順で確認できるようにします。</dd>
+              <dt>AX</dt><dd>AIが承認済みの資料から回答案と出典を提示。窓口の担当者が原文と照合して返信します。</dd>
+            </dl>
+            <div class="sample"><strong>問い合わせへの返信例</strong>「講座の資料はどこにありますか？」<b>開催前日に、登録メール宛にお送りします。</b></div>
+          </article>
+          <article id="report">
+            <span class="work-name">集計・報告</span>
+            <h3>月末のたびに、<br>表の転記に追われている。</h3>
+            <dl>
+              <dt>DX</dt><dd>部署ごとの表の項目をそろえ、ファイルを共有フォルダーに置くと集計表に反映されるようにします。</dd>
+              <dt>AX</dt><dd>AIが前月から変化の大きい項目を抽出して報告文を下書き。担当者が数字と背景を確かめます。</dd>
+            </dl>
+            <div class="sample"><strong>月次レポートの例</strong>イベント申込数　前月 80件 → 今月 100件<b>前月比25％増。流入経路別に内訳を確認。</b></div>
+          </article>
         </div>
-      </div>
-      <div class="example" id="public">
-        <details open><summary>自治体の支援例　窓口対応に生成AIを取り入れる</summary>
-        <ol>
-          <li><div><strong>質問と資料を整理する</strong>窓口でよく聞かれる質問と、回答の根拠になる資料を集めます。</div></li>
-          <li><div><strong>職員が回答案を確かめる</strong>個人情報を含まない例題でAIに回答案を作らせ、職員が原文と照合します。</div></li>
-          <li><div><strong>次の担当者に引き継ぐ</strong>対応時間や修正点を振り返り、確認手順を手引きにまとめます。</div></li>
-        </ol>
-        </details>
-      </div>
-      <div class="example" id="business">
-        <details open><summary>中小企業の支援例　営業の引き継ぎを仕組みにする</summary>
-        <ol>
-          <li><div><strong>情報の置き場所を確かめる</strong>営業と事務の双方に、商談メモやメールの保存先を聞きます。</div></li>
-          <li><div><strong>対応状況を一覧にする</strong>Microsoft 365で、案件ごとに担当者・次の対応・期限を共有します。</div></li>
-          <li><div><strong>チームで試して改善する</strong>入力の重複や確認漏れを見直してから、他の部署にも広げます。</div></li>
-        </ol>
-        </details>
       </div>
       <div id="support">
         <span id="value" aria-hidden="true"></span>

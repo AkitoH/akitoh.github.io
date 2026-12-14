@@ -4,7 +4,7 @@
 
 ## 構成
 - `index.html` — 公開ページ本体
-- `assets/dx/` — 画像・スタイル・3Dの街とDXの模擬体験
+- `assets/dx/` — 画像・スタイル・3Dオフィスで見る事務・広報のDX・AX事例
 - `assets/three.min.js` — Three.js
 - `concept-src/` — ヒーローの光の動きを計算するC++とWebAssemblyのビルドスクリプト
 - `.nojekyll` — Jekyll 処理を無効化

@@ -28,143 +28,18 @@
   addEventListener('scroll', scroll, {passive:true});
   scroll();
 
-  const examples = {
-    public: [
-      {
-        title:'市民ホールの予約に答える',
-        notes:[['市外に住む方からの質問','「ホールを借りたいのですが、いつから予約できますか？」']],
-        actions:['AIの回答案を見る']
-      },
-      {
-        title:'このまま案内できますか？',
-        notes:[['AIの回答案','「ご利用日の3か月前から予約できます。」'],['市民ホールの利用案内','市内の方は3か月前、市外の方は1か月前から受付。']],
-        actions:['そのまま使う','1か月前に直す'],
-        correct:1, hint:'質問した方は市外にお住まいです。利用案内の「市外の方」を確認してください。'
-      },
-      {
-        title:'職員が確認した回答',
-        notes:[['窓口からのご案内','「市外にお住まいの方は、ご利用日の1か月前から予約できます。」'],['業務の変化','AIが下書きし、職員が条件と根拠を照合。確認の手順も次の担当者に残せます。']]
-      }
-    ],
-    business: [
-      {
-        title:'見積もりの依頼を引き継ぐ',
-        notes:[['営業担当の商談メモ','「特注部品の納期は製造の田中さんが木曜に確認。営業の佐藤さんが金曜までに見積書を送る。」']],
-        actions:['案件一覧にまとめる']
-      },
-      {
-        title:'見積書の送付は誰の担当？',
-        notes:[['木曜まで　製造・田中','部品の納期を確認して営業に共有'],['金曜まで　営業・佐藤','納期を記載した見積書を取引先に送付']],
-        actions:['田中さん・木曜','佐藤さん・金曜'],
-        correct:1, hint:'田中さんは納期確認の担当です。見積書を送付する行を確認してください。'
-      },
-      {
-        title:'次の対応がチームに伝わる',
-        notes:[['見積書の送付　未対応','担当は営業の佐藤さん。金曜が期限です。'],['業務の変化','商談メモを「担当・期限・状態」で共有すると、不在時もチームの誰もが次の対応を確認できます。']]
-      }
-    ]
-  };
-  const town = document.querySelector('.town');
-  const exercise = document.querySelector('.exercise');
-  const task = document.querySelector('#task');
-  const feedback = document.querySelector('#feedback');
-  const choices = document.querySelectorAll('.audience button');
-  const pins = town.querySelectorAll('.pin');
-  const stages = {public:0, business:0};
-  let place = 'public', map;
-  function showStage(focus = false) {
-    const step = stages[place];
-    const data = examples[place][step];
-    const complete = !data.actions;
-    document.querySelector('#place').textContent = place === 'public' ? '市役所｜窓口対応の模擬体験' : '工場｜引き継ぎの模擬体験';
-    document.querySelector('#step').textContent = '0' + (step + 1) + ' / 03';
-    task.textContent = data.title;
-    const material = document.querySelector('#material');
-    material.replaceChildren();
-    for (const [label, body] of data.notes) {
-      const row = document.createElement('div');
-      const heading = document.createElement('strong');
-      heading.textContent = label;
-      row.append(heading, body);
-      material.append(row);
-    }
-    const actions = document.querySelector('#actions');
-    actions.replaceChildren();
-    feedback.textContent = '';
-    exercise.classList.toggle('complete', complete);
-    const labels = data.actions || ['もう一度試す', place === 'public' ? '工場を体験' : '市役所を体験'];
-    labels.forEach((label, i) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = label;
-      button.addEventListener('click', () => {
-        if (complete && i === 1) {
-          const next = place === 'public' ? 'business' : 'public';
-          stages[next] = 0;
-          select(next, true);
-          return;
-        }
-        if (data.correct != null && data.correct !== i) {
-          feedback.textContent = data.hint;
-          return;
-        }
-        stages[place] = complete ? 0 : step + 1;
-        showStage(true);
-      });
-      actions.append(button);
-    });
-    map?.select(place, step);
-    if (focus) {
-      task.focus({preventScroll:true});
-      if (task.getBoundingClientRect().top < 74 || actions.getBoundingClientRect().bottom > innerHeight)
-        exercise.scrollIntoView({block:'nearest'});
-    }
-  }
-  function select(id, focus = false) {
-    place = id;
-    for (const button of choices) {
-      const panel = document.getElementById(button.getAttribute('aria-controls'));
-      button.setAttribute('aria-pressed', String(panel.id === id));
-      panel.hidden = panel.id !== id;
-    }
-    for (const pin of pins) pin.setAttribute('aria-pressed', String(pin.dataset.place === id));
-    showStage(focus);
-  }
-  for (const button of choices) button.addEventListener('click', () => select(button.getAttribute('aria-controls')));
-  for (const pin of pins) pin.addEventListener('click', () => select(pin.dataset.place));
-  for (const details of document.querySelectorAll('.example details')) details.open = false;
-  select(place);
-  exercise.hidden = false;
-
   const scene = document.querySelector('.scene');
   const canvas = scene.querySelector('canvas');
   const motion = document.querySelector('#motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = Boolean(navigator.connection?.saveData);
   let paused = reduced.matches || saveData;
-  let three, nearTown = false, mounting = false;
+  let three;
   function loadThree() {
     return three ??= load('assets/three.min.js');
   }
-  async function mountTown() {
-    if (mounting || paused || !nearTown || !window.createTown) return;
-    mounting = true;
-    try {
-      await loadThree();
-      map = window.createTown(town, id => select(id));
-      map?.select(place, stages[place]);
-      map?.pause(paused);
-    } catch {
-      town.classList.remove('live');
-    }
-  }
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      nearTown = entry.isIntersecting;
-      mountTown();
-    }, {rootMargin:'260px'});
-    observer.observe(town);
-  } else nearTown = true;
+  window.initOffice?.(loadThree);
+  const updateTown = window.initTown?.(loadThree);
   let visible = true;
   let started = false;
   let render, request, previous, lastPaint;
@@ -192,8 +67,7 @@
     previous = null;
     motion.classList.toggle('paused', paused);
     motion.setAttribute('aria-label', paused ? '背景の動きを再生' : '背景の動きを一時停止');
-    mountTown();
-    map?.pause(paused || document.hidden);
+    updateTown?.(paused || document.hidden);
     if (paused || !visible || document.hidden) return;
     if (!started) {
       started = true;
